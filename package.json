@@ -1,14 +1,15 @@
 {
   "name": "electron-hello",
-  "version": "0.1.0",
-  "description": "Minimal Electron Hello World app for macOS, built by GitHub Actions",
+  "version": "0.2.0",
+  "description": "Minimal Electron Hello World app for macOS (arm64) and Windows (x64), built by GitHub Actions",
   "main": "main.js",
   "author": "zh0122",
   "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --mac --universal --publish never"
+    "dist:mac": "electron-builder --mac --arm64 --publish never",
+    "dist:win": "electron-builder --win --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.2",
@@ -34,6 +35,13 @@
     },
     "dmg": {
       "writeUpdateInfo": false
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
     }
   }
 }

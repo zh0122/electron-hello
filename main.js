@@ -1,6 +1,8 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('node:path');
 
+const isMac = process.platform === 'darwin';
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 900,
@@ -8,7 +10,7 @@ function createWindow() {
     minWidth: 640,
     minHeight: 480,
     title: 'Electron Hello',
-    titleBarStyle: 'hiddenInset',
+    ...(isMac ? { titleBarStyle: 'hiddenInset' } : {}),
     backgroundColor: '#12141c',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
