@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electron Hello</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+        background: radial-gradient(circle at 20% 20%, #2b3a67 0%, #12141c 60%);
+        color: #f5f7fb;
+      }
+      .card {
+        width: min(620px, 86vw);
+        padding: 48px 40px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(18px);
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 56px;
+        letter-spacing: -1px;
+      }
+      .badge {
+        display: inline-block;
+        margin-bottom: 28px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        letter-spacing: 0.4px;
+        background: rgba(98, 175, 255, 0.18);
+        border: 1px solid rgba(98, 175, 255, 0.45);
+        color: #9fd0ff;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px 18px;
+        margin: 0;
+        text-align: left;
+        font-size: 14px;
+      }
+      dt {
+        color: rgba(245, 247, 251, 0.55);
+      }
+      dd {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Hello, World 👋</h1>
+      <div class="badge">Electron · macOS</div>
+      <dl>
+        <dt>Runtime</dt>
+        <dd id="runtime">-</dd>
+        <dt>Platform</dt>
+        <dd id="platform">-</dd>
+        <dt>Versions</dt>
+        <dd id="versions">-</dd>
+      </dl>
+    </main>
+    <script>
+      const info = window.appInfo || {};
+      const v = info.versions || {};
+      document.getElementById('runtime').textContent =
+        'Electron ' + (v.electron || 'n/a');
+      document.getElementById('platform').textContent =
+        (info.platform || 'n/a') + ' (' + (info.arch || 'n/a') + ')';
+      document.getElementById('versions').textContent =
+        'Chrome ' + (v.chrome || 'n/a') + ' · Node ' + (v.node || 'n/a');
+    </script>
+  </body>
+</html>
